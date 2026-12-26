@@ -75,7 +75,7 @@ describe('números e formatação', () => {
   })
 
   it('formata créditos', () => {
-    expect(plain(formatCredits('100000'))).toBe('100.000 créditos')
+    expect(formatCredits('100000')).toBe('100 mil créditos')
     expect(formatCredits('3500000')).toBe('3,5 mi créditos')
     expect(formatCredits('1143350000')).toBe('1,14 bi créditos')
     expect(formatCredits('1000000000000')).toBe('1 tri créditos')
@@ -148,7 +148,7 @@ describe('comparador', () => {
     const rows = compareShips(ships[0], ships[1])
     expect(rows).toHaveLength(8)
     expect(rows[0]).toEqual({ label: 'Hiperdrive (menor é melhor)', a: '0,5', b: '1', winner: 'a' })
-    expect(rows.find((r) => r.label === 'Custo')?.winner).toBe('b')
+    expect(rows.find((r) => r.label === 'Custo (menor é melhor)')?.winner).toBe('a')
     expect(rows.find((r) => r.label === 'MGLT')?.winner).toBeNull()
     const wins = tallyWins(rows)
     expect(wins.a + wins.b).toBeLessThanOrEqual(8)

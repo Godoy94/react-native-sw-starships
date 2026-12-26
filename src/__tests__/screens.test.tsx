@@ -159,7 +159,7 @@ describe('ficha técnica', () => {
     expect(screen.getByText('YT-1300 light freighter')).toBeTruthy()
     expect(screen.getByText('2 mês(es)')).toBeTruthy()
     expect(screen.getByText('4 filmes')).toBeTruthy()
-    expect(screen.getAllByText(/100\.000 créditos/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/100 mil créditos/).length).toBeGreaterThan(0)
   })
 
   it('adiciona à frota e mostra naves da mesma classe', async () => {

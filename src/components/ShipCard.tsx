@@ -35,13 +35,13 @@ export function ShipCard({ ship, favorite, onPress, onToggleFavorite, onCompare 
           </View>
           <View style={styles.stat}>
             <Text style={styles.statLabel}>Tripulação</Text>
-            <Text style={styles.statValue} numberOfLines={1}>
+            <Text style={styles.statValue} numberOfLines={2}>
               {formatValue(ship.crew)}
             </Text>
           </View>
           <View style={styles.stat}>
             <Text style={styles.statLabel}>Custo</Text>
-            <Text style={styles.statValue} numberOfLines={1}>
+            <Text style={styles.statValue} numberOfLines={2}>
               {formatCredits(ship.costInCredits)}
             </Text>
           </View>

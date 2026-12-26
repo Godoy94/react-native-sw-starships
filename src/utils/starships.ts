@@ -44,6 +44,7 @@ export function formatCredits(value: string): string {
   if (n >= 1_000_000_000_000) return `${formatNumber(n / 1_000_000_000_000, 2)} tri créditos`
   if (n >= 1_000_000_000) return `${formatNumber(n / 1_000_000_000, 2)} bi créditos`
   if (n >= 1_000_000) return `${formatNumber(n / 1_000_000, 2)} mi créditos`
+  if (n >= 1_000) return `${formatNumber(n / 1_000, 1)} mil créditos`
   return `${formatNumber(n)} créditos`
 }
 
@@ -202,7 +203,7 @@ interface Metric {
 
 const METRICS: Metric[] = [
   { label: 'Hiperdrive (menor é melhor)', pick: (s) => s.hyperdriveRating, format: (v) => formatValue(v), better: 'lower' },
-  { label: 'Custo', pick: (s) => s.costInCredits, format: formatCredits, better: 'higher' },
+  { label: 'Custo (menor é melhor)', pick: (s) => s.costInCredits, format: formatCredits, better: 'lower' },
   { label: 'Comprimento', pick: (s) => s.length, format: (v) => formatValue(v, ' m'), better: 'higher' },
   { label: 'Velocidade atmosférica', pick: (s) => s.maxAtmospheringSpeed, format: (v) => formatValue(v, ' km/h'), better: 'higher' },
   { label: 'Tripulação', pick: (s) => s.crew, format: (v) => formatValue(v), better: 'higher' },
